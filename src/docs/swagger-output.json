@@ -1,0 +1,504 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "API Products",
+    "description": "API REST de gestion de produits avec Node.js et Express",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Products",
+      "description": "Gestion des produits"
+    }
+  ],
+  "schemes": [
+    "http"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Tester le serveur",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Serveur en fonctionnement",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "API Products - Serveur en fonctionnement"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api-docs.json": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products/": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Récupérer la liste des produits",
+        "description": "Retourne tous les produits, avec un filtre optionnel par catégorie.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Filtrer les produits par catégorie",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Liste des produits",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "count": {
+                  "type": "number",
+                  "example": 3
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/Product"
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Créer un produit",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Données du produit à créer",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProductInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Produit créé",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Produit créé avec succès"
+                },
+                "data": {
+                  "$ref": "#/definitions/Product"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides",
+            "schema": {
+              "$ref": "#/definitions/ValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Récupérer un produit par son identifiant",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Identifiant du produit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit trouvé",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "data": {
+                  "$ref": "#/definitions/Product"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "404": {
+            "description": "Produit non trouvé",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Remplacer un produit",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Identifiant du produit"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Nouvelles données du produit",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProductInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit mis à jour",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Produit mis à jour avec succès"
+                },
+                "data": {
+                  "$ref": "#/definitions/Product"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides",
+            "schema": {
+              "$ref": "#/definitions/ValidationError"
+            }
+          },
+          "404": {
+            "description": "Produit non trouvé",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Modifier partiellement un produit",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Identifiant du produit"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Champs du produit à modifier",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProductUpdate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit mis à jour",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Produit mis à jour avec succès"
+                },
+                "data": {
+                  "$ref": "#/definitions/Product"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides",
+            "schema": {
+              "$ref": "#/definitions/ValidationError"
+            }
+          },
+          "404": {
+            "description": "Produit non trouvé",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Supprimer un produit",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Identifiant du produit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit supprimé",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Produit supprimé avec succès"
+                },
+                "data": {
+                  "$ref": "#/definitions/Product"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "404": {
+            "description": "Produit non trouvé",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Product": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "1"
+        },
+        "name": {
+          "type": "string",
+          "example": "Laptop Dell XPS 15"
+        },
+        "description": {
+          "type": "string",
+          "example": "Ordinateur portable Dell XPS 15 avec écran 15 pouces"
+        },
+        "price": {
+          "type": "number",
+          "example": 1299.99
+        },
+        "category": {
+          "type": "string",
+          "example": "Électronique"
+        },
+        "stock": {
+          "type": "number",
+          "example": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "example": "2026-12-22T10:00:00.000Z"
+        },
+        "updatedAt": {
+          "type": "string",
+          "example": "2026-12-22T10:00:00.000Z"
+        }
+      }
+    },
+    "ProductInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Clavier mécanique"
+        },
+        "description": {
+          "type": "string",
+          "example": "Clavier mécanique rétroéclairé"
+        },
+        "price": {
+          "type": "number",
+          "example": 79.99
+        },
+        "category": {
+          "type": "string",
+          "example": "Électronique"
+        },
+        "stock": {
+          "type": "number",
+          "example": 25
+        }
+      },
+      "required": [
+        "name",
+        "price",
+        "category"
+      ]
+    },
+    "ProductUpdate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Clavier mécanique RGB"
+        },
+        "description": {
+          "type": "string",
+          "example": "Clavier mécanique rétroéclairé RGB"
+        },
+        "price": {
+          "type": "number",
+          "example": 89.99
+        },
+        "category": {
+          "type": "string",
+          "example": "Électronique"
+        },
+        "stock": {
+          "type": "number",
+          "example": 20
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": false
+        },
+        "message": {
+          "type": "string",
+          "example": "Produit non trouvé"
+        }
+      }
+    },
+    "ValidationError": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": false
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "example": "name"
+              },
+              "message": {
+                "type": "string",
+                "example": "Le nom du produit est requis"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
